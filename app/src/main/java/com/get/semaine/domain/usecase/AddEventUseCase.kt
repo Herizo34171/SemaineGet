@@ -1,0 +1,9 @@
+package com.get.semaine.domain.usecase
+
+import com.get.semaine.data.model.Event
+import com.get.semaine.data.repository.EventRepository
+import javax.inject.Inject
+
+class AddEventUseCase @Inject constructor(private val repo: EventRepository) {
+    suspend operator fun invoke(event: Event) = repo.addEvent(event)
+}
